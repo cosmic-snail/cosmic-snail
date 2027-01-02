@@ -1,114 +1,51 @@
-<div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=200&section=header&text=Lutra&fontSize=70&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=DUT%20CS%20PhD%20Candidate%20%C2%B7%20AI%20Agents%20%C2%B7%20Reliable%20Agentic%20Systems&descAlignY=58&descSize=18" width="100%"/>
-</div>
+# Lutra
 
-<div align="center">
-  <a href="https://git.io/typing-svg">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&pause=1200&color=58A6FF&center=true&vCenter=true&width=720&lines=PhD+Candidate+%40+Dalian+University+of+Technology;AI+Agents+%26+Reliable+Agentic+Systems;C%2B%2B+%2F+Python+%2F+TypeScript;Reliability+over+Hype+%F0%9F%90%8C" alt="Typing SVG"/>
-  </a>
-</div>
+**I study why long-running AI agents fail and how they recover, and I build agents that plan CNC machining.**
 
-<br/>
+PhD candidate in Computer Science at Dalian University of Technology. I write Python, TypeScript and C++.<br>
+[Email](mailto:565019594@qq.com)
 
-## 👋 About Me
+<!-- 个人网站和 Google Scholar 准备好后，用下面这行替换上面的 Email 那行：
+[Homepage](https://cosmic-snail.github.io) &emsp; [Google Scholar](https://scholar.google.com/citations?user=你的ID) &emsp; [Email](mailto:你的学校邮箱)
+-->
 
-🎓 PhD Candidate in Computer Science at **Dalian University of Technology**
-🔬 Research Direction: **AI Agents, Reliable Agentic Systems, and AI for Intelligent Manufacturing**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="images/banner-light.svg">
+  <img width="100%" src="images/banner-light.svg" alt="A snail's trail drawn as one long agent run. After a step that a person checked, the run makes a mistake and gets stuck in a loop. It goes back to the checked step, carries on to the end, and a person signs it off.">
+</picture>
 
-## 📚 Research Interests
+## Long-horizon agent reliability
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>⏳ Long-Horizon Agent Reliability</h3>
-      <ul>
-        <li>Failure lock-in &amp; recoverability</li>
-        <li>Error propagation in long-horizon trajectories</li>
-        <li>Verification and generation–verification gaps</li>
-        <li>Reliable coding / CLI agents</li>
-        <li>Agent evaluation and failure analysis</li>
-      </ul>
-    </td>
-    <td width="50%" valign="top">
-      <h3>🏭 AI Agents for Intelligent Manufacturing</h3>
-      <ul>
-        <li>Intelligent process planning</li>
-        <li>CNC machining &amp; manufacturing agents</li>
-        <li>CAD/CAM automation</li>
-        <li>LLM-based manufacturing knowledge reasoning</li>
-        <li>Tool-using agents for engineering software</li>
-        <li>Human knowledge distillation for manufacturing agents</li>
-      </ul>
-    </td>
-  </tr>
-</table>
+**When does an agent reach a state it can't recover from, and how would you measure that?**
 
-## 🔭 What I'm Currently Working On
+I look at how early mistakes spread through a long run, when verification stops being useful, and how an agent can notice failure lock-in and get out of it. Related tools:
 
-**Manufacturing Agent** — Building an AI agent for precision machining process planning:
+- [**agent-audit**](https://github.com/cosmic-snail/agent-audit) gathers the Codex, Claude Code, DeepSeek Harness and Devin sessions on your Mac into one ledger. When an agent says the tests passed, the ledger keeps that claim apart from the exit code that would prove it.
+- [**personal-agent**](https://github.com/cosmic-snail/personal-agent) is an always-on assistant in Feishu that can edit its own memory and skills. Its core is locked, and every change it makes to itself is a Git commit you can undo.
+- [**vibecoding-from-scratch**](https://github.com/cosmic-snail/vibecoding-from-scratch) is a starter repo for working with coding agents. A check stops the shared docs from growing past a set size.
 
-`Engineering Knowledge → Process Planning → CAD/CAM → CNC`
+## Agents for process planning
 
-- Manufacturing knowledge retrieval and reasoning
-- Machining process planning &amp; Mastercam automation (.NET API / scripting)
-- MCP-based engineering tool interfaces
-- Learning manufacturing knowledge from technical documents and instructional videos
+**Can an agent take a part from a STEP file to NC code while an engineer keeps the decisions that can't be undone?**
 
-**Reliable Long-Horizon Agents** — Studying why AI agents fail during long-running tasks and whether they can recover from intermediate mistakes:
+I'm building [**dsh-capp**](https://github.com/cosmic-snail/dsh-capp) to find out. It is a set of plugins for [DSH Desktop](https://github.com/dataelement/dsh-desktop) in which the agent reads the part through NX, writes the process plan and drives Mastercam. Approving the plan and approving the NC code are buttons for a person. The agent has no tool that can press them.
 
-- When does an agent enter an unrecoverable state, and how can recoverability be measured?
-- How do early mistakes propagate through long trajectories?
-- When does verification fail to provide useful guidance?
-- How should agent systems detect and recover from failure lock-in?
+It is an early MVP. The NX and Mastercam connections are verified on a Windows machine, and the first goal is one ring, start to finish. I'm also interested in how agents can pick up machining knowledge from manuals and instructional videos.
 
-## 🛠 Tech Stack
+## Open source
 
-<div align="center">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=cpp,python,ts,pytorch,docker,git,linux,react&theme=dark" alt="Tech Stack"/>
-  </a>
-</div>
+From 2024 to 2026 I worked on [**UB Service Core Engine**](https://gitcode.com/openeuler/ubs-engine), a distributed resource optimization and management framework in openEuler. One of my pull requests there implements [`urma_controller_api`](https://gitcode.com/openeuler/ubs-engine/pull/39).
 
-- **Architectures**: SGLang, AriGraph, Medical LLMs, Context Management
-- **Domains**: Hemodialysis Data Analytics, Multi-modal Fusion, Chronic Disease Tracking
-- **Philosophy**: Reliability over Hype · Smooth, Zen-like Engineering · Human-Centric AI
+## Side projects
 
-## 📊 GitHub Stats
+Two everyday tools built on the same rule: check before you trust. [**dsh-travel-plan**](https://github.com/cosmic-snail/dsh-travel-plan) confirms opening hours before a place goes on the schedule. [**housing-rental-finder-skill**](https://github.com/cosmic-snail/housing-rental-finder-skill) separates what is confirmed in a rental listing from what is only advertised.
 
-<div align="center">
-  <img src="images/userstats.svg" alt="GitHub Stats & Top Languages"/>
-</div>
+<sub>Reliability over hype 🐌</sub>
 
-<div align="center">
-  <img src="https://streak-stats.demolab.com/?user=cosmic-snail&theme=tokyonight&hide_border=true&background=0d1117" alt="GitHub Streak"/>
-</div>
-
-## 🐍 Contribution Snake
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cosmic-snail/cosmic-snail/output/github-snake-dark.svg"/>
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/cosmic-snail/cosmic-snail/output/github-snake.svg"/>
-    <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/cosmic-snail/cosmic-snail/output/github-snake.svg"/>
-  </picture>
-</div>
-
-## 🔧 Projects
-
-- **[UB Service Core Engine](https://gitcode.com/openeuler/ubs-engine)** — Distributed Resource Optimization Management Framework (2024–2026)
-  - 🔨 Recent PR: [feat: implement urma_controller_api](https://gitcode.com/openeuler/ubs-engine/pull/39)
-
-## 📫 Contact
-
-<div align="center">
-  <a href="mailto:565019594@qq.com">
-    <img src="https://img.shields.io/badge/Email-565019594%40qq.com-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/>
-  </a>
-  <img src="https://komarev.com/ghpvc/?username=cosmic-snail&label=Profile%20Views&color=blueviolet&style=for-the-badge&abbreviated=true" alt="Profile Views"/>
-</div>
-
-<br/>
-
-<div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=120&section=footer" width="100%"/>
-</div>
+<!-- 想保留贡献蛇，就去掉这层注释：
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cosmic-snail/cosmic-snail/output/github-snake-dark.svg">
+  <img alt="Snake eating my contribution graph" src="https://raw.githubusercontent.com/cosmic-snail/cosmic-snail/output/github-snake.svg">
+</picture>
+-->
